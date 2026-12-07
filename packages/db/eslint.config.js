@@ -1,0 +1,29 @@
+// free signals: https://194-242-56-10.sslip.io/m/gh
+import { config as baseConfig } from "@workspace/eslint-config/base"
+
+/** @type {import("eslint").Linter.Config} */
+export default [
+  ...baseConfig,
+  {
+    languageOptions: {
+      globals: {
+        console: "readonly",
+        process: "readonly",
+        URL: "readonly",
+        Buffer: "readonly",
+        crypto: "readonly",
+      },
+    },
+  },
+  {
+    rules: {
+      "@typescript-eslint/no-unused-vars": [
+        "warn",
+        { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
+      ],
+    },
+  },
+  {
+    ignores: ["dist/**"],
+  },
+]
